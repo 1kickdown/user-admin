@@ -5,6 +5,16 @@ using UserAdmin.Data;
 
 namespace UserAdmin.Services;
 
+public enum LoginStatus
+{
+    Success,
+    WrongCredentials,
+    Blocked
+};
+
+public record LoginResult(LoginStatus Status, User? User = null);
+
+
 public class AccountService(AppDbContext db, IPasswordHasher<User> passwordHasher)
 {
     public async Task<User?> RegisterAsync(string name, string email, string password)
@@ -29,6 +39,27 @@ public class AccountService(AppDbContext db, IPasswordHasher<User> passwordHashe
         }
         return user;
     }
+
+    public async Task<LoginResult> LoginAsync(string email, string password)
+    {
+        var cleanEmail = User.NormalizeEmail(email);
+        var user = await db.Users.SingleOrDefaultAsync(u => u.Email == cleanEmail);
+
+        if (user is null || !PasswordMatches(user, password))
+        {
+            return new LoginResult(LoginStatus.WrongCredentials);
+        }
+        if (user.IsBlocked)
+        {
+            return new LoginResult(LoginStatus.Blocked);
+        }
+        user.LastLoginAt = DateTime.UtcNow;
+        await db.SaveChangesAsync();
+
+        return new LoginResult(LoginStatus.Success, user);
+    }
+
+    private bool PasswordMatches(User user, string password) => passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password) != PasswordVerificationResult.Failed;
 
     private static bool IsDuplicateEmail(DbUpdateException error) => error.InnerException is PostgresException
     {
