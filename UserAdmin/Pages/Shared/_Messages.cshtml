@@ -1,0 +1,7 @@
+@foreach (var (key, style) in new[] { ("Success", "success"), ("Info", "info"), ("Error", "danger") })
+{
+    if (TempData[key] is string message)
+    {
+        <div class="alert alert-@style" role="alert">@message</div>
+    }
+}
