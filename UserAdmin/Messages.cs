@@ -6,4 +6,5 @@ public static class Messages
     public const string EmailTaken = "This email is already registered.";
     public const string WrongCredentials = "Wrong email or password.";
     public const string Blocked = "Your account is blocked.";
+    public const string SessionEnded = "Your account was blocked or deleted.";
 }

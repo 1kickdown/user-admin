@@ -6,6 +6,12 @@ namespace UserAdmin.Pages;
 
 public class LogoutModel : PageModel
 {
+    public void OnGet(bool ended)
+    {
+        if (ended){
+            TempData["Error"] = Messages.SessionEnded;
+        }
+    }
     public async Task<IActionResult> OnPostAsync()
     {
         await HttpContext.SignOutAsync();

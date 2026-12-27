@@ -37,8 +37,9 @@ app.UseHttpsRedirection();
 
 app.UseRouting();
 
-app.UseAuthorization();
 app.UseAuthentication();
+app.UseMiddleware<ActiveUserMiddleware>();
+app.UseAuthorization();
 
 app.MapStaticAssets();
 app.MapRazorPages()
