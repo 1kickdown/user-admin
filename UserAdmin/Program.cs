@@ -14,6 +14,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options
     maxRetryCount: 3, maxRetryDelay: TimeSpan.FromSeconds(5), errorCodesToAdd: null))
     .UseSnakeCaseNamingConvention());
 builder.Services.AddScoped<AccountService>();
+builder.Services.AddScoped<UserManagementService>();
 builder.Services.AddSingleton<IPasswordHasher<User>, PasswordHasher<User>>();
 builder.Services
     .AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
