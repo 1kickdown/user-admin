@@ -13,7 +13,7 @@ public class LoginInput
 
     [DataType(DataType.Password)]
     [DisplayFormat(ConvertEmptyStringToNull = false)]
-    [MinLength(1, ErrorMessage ="Enter a password")]
+    [MinLength(1, ErrorMessage = "Enter a password.")]
     public string Password {get; set; } = "";
 
     [Display(Name = "Remember me")]
@@ -24,6 +24,14 @@ public class LoginModel(AccountService accounts) : PageModel
 {
     [BindProperty]
     public LoginInput Input {get; set;} = new();
+
+    public void OnGet(bool ended)
+    {
+        if (ended)
+        {
+            TempData["Error"] = Messages.SessionEnded;
+        }
+    }
 
     public async Task<IActionResult> OnPostAsync()
     {

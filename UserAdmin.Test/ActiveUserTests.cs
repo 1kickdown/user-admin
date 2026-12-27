@@ -76,4 +76,12 @@ public class ActiveUserTests(DatabaseFixture database) : IClassFixture<DatabaseF
 
         Assert.Equal("/Login?ended=true", response.Headers.Location?.ToString());
     }
+
+    [Fact]
+    public async Task SessionEnded_ShowsMessage()
+    {
+        var html = await CreateClient().GetStringAsync("/Login?ended=true");
+
+        Assert.Contains("Your account was blocked or deleted.", html);
+    }
 }

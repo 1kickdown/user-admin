@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.EntityFrameworkCore;
 using UserAdmin.Data;
 
+namespace UserAdmin.Services;
+
 public class ActiveUserMiddleware(RequestDelegate next)
 {
     private const string SessionEndedUrl = "/Login?ended=true";
