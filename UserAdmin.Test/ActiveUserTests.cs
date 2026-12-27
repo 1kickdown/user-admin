@@ -53,6 +53,16 @@ public class ActiveUserTests(DatabaseFixture database) : IClassFixture<DatabaseF
     }
 
     [Fact]
+    public async Task SignedIn_Users_ListsAccounts()
+    {
+        var client = await SignUp("listed@example.com");
+
+        var html = await client.GetStringAsync("/Users");
+
+        Assert.Contains("listed@example.com", html);
+    }
+
+    [Fact]
     public async Task Blocked_AnyRequest_RedirectsToLogin()
     {
         var client = await SignUp("kicked@example.com");

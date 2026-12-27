@@ -1,7 +1,48 @@
 @page
 @model UserAdmin.Pages.UsersModel
+@using System.Globalization
+@using Humanizer
 @{
     ViewData["Title"] = "Users";
 }
 
-<h1 class="h4">Users</h1>
+<form method="post">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle text-nowrap">
+            <thead>
+                <tr>
+                    <th><input type="checkbox" class="form-check-input" id="select-all" aria-label="Select all" /></th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Last login</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model.Users)
+                {
+                    <tr class="@(user.IsBlocked ? "user-blocked" : null)">
+                        <td><input type="checkbox" class="form-check-input user-check" name="ids" value="@user.Id" aria-label="Select @user.Email" /></td>
+                        <td>@user.Name</td>
+                        <td>@user.Email</td>
+                        <td>@user.Status</td>
+                        <td>
+                            @if (user.LastLoginAt is { } lastLogin)
+                            {
+                                <span data-bs-toggle="tooltip" data-bs-title="@lastLogin.ToString("d MMM yyyy, HH:mm", CultureInfo.InvariantCulture) UTC">@lastLogin.Humanize()</span>
+                            }
+                            else
+                            {
+                                <span>Never</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</form>
+
+@section Scripts {
+    <script src="~/js/users.js" asp-append-version="true"></script>
+}
