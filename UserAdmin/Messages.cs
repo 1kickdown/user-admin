@@ -4,4 +4,6 @@ public static class Messages
 {
     public const string Registered = "Your account has been created.";
     public const string EmailTaken = "This email is already registered.";
+    public const string WrongCredentials = "Wrong email or password.";
+    public const string Blocked = "Your account is blocked.";
 }
