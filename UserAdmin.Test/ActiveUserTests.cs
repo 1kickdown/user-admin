@@ -34,6 +34,52 @@ public class ActiveUserTests(DatabaseFixture database) : IClassFixture<DatabaseF
         return client;
     }
 
+    private static async Task<string> GetToken(HttpClient client)
+    {
+        var page = await client.GetStringAsync("/Users");
+        return Regex.Match(page, "__RequestVerificationToken\" type=\"hidden\" value=\"([^\"]+)\"").Groups[1].Value;
+    }
+
+    private static Task<HttpResponseMessage> PostAction(HttpClient client, string action, string token, Guid id) =>
+        client.PostAsync($"/Users?handler={action}", new FormUrlEncodedContent(new Dictionary<string, string>
+        {
+            ["__RequestVerificationToken"] = token,
+            ["ids"] = id.ToString()
+        }));
+
+    private async Task<Guid> IdOf(string email)
+    {
+        await using var db = database.CreateContext();
+        return await db.Users.Where(u => u.Email == email).Select(u => u.Id).SingleAsync();
+    }
+
+    [Fact]
+    public async Task Block_Self_RedirectsToLogin()
+    {
+        var client = await SignUp("self@example.com");
+        var token = await GetToken(client);
+
+        await PostAction(client, "Block", token, await IdOf("self@example.com"));
+        var response = await client.GetAsync("/Users");
+
+        Assert.Equal("/Login?ended=true", response.Headers.Location?.ToString());
+    }
+
+    [Fact]
+    public async Task Blocked_PostAction_IsNotExecuted()
+    {
+        var client = await SignUp("intruder@example.com");
+        await SignUp("victim@example.com");
+        var token = await GetToken(client);
+        await using var db = database.CreateContext();
+        await db.Users.Where(u => u.Email == "intruder@example.com")
+            .ExecuteUpdateAsync(set => set.SetProperty(u => u.IsBlocked, true));
+
+        await PostAction(client, "Delete", token, await IdOf("victim@example.com"));
+
+        Assert.True(await db.Users.AnyAsync(u => u.Email == "victim@example.com"));
+    }
+
     [Fact]
     public async Task Anonymous_Users_RedirectsToLogin()
     {

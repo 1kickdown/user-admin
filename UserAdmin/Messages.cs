@@ -9,4 +9,8 @@ public static class Messages
     public const string SessionEnded = "Your account was blocked or deleted.";
     public const string ServiceUnavailable = "Service is temporarily unavailable.";
     public const string UnexpectedError = "Something went wrong.";
+    public const string UsersBlocked = "Blocked users";
+    public const string UsersUnblocked = "Unblocked users";
+    public const string UsersDeleted = "Deleted users";
+    public const string NothingChanged = "No users were changed.";
 }
