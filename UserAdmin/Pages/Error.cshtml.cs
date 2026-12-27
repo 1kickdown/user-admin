@@ -1,6 +1,7 @@
-using System.Diagnostics;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Npgsql;
 
 namespace UserAdmin.Pages;
 
@@ -8,13 +9,9 @@ namespace UserAdmin.Pages;
 [IgnoreAntiforgeryToken]
 public class ErrorModel : PageModel
 {
-    public string? RequestId { get; set; }
+    public bool DatabaseUnavailable => IsConnectionError(HttpContext.Features.Get<IExceptionHandlerFeature>()?.Error);
 
-    public bool ShowRequestId => !string.IsNullOrEmpty(RequestId);
-
-    public void OnGet()
-    {
-        RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier;
-    }
+    private static bool IsConnectionError(Exception? error) =>
+        error is NpgsqlException { IsTransient: true }
+        || (error?.InnerException is { } inner && IsConnectionError(inner));
 }
-

@@ -7,4 +7,6 @@ public static class Messages
     public const string WrongCredentials = "Wrong email or password.";
     public const string Blocked = "Your account is blocked.";
     public const string SessionEnded = "Your account was blocked or deleted.";
+    public const string ServiceUnavailable = "Service is temporarily unavailable.";
+    public const string UnexpectedError = "Something went wrong.";
 }

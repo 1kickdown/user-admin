@@ -23,6 +23,7 @@ public class DatabaseFixture : IAsyncLifetime
 
     public Task DisposeAsync() => _postgres.DisposeAsync().AsTask();
     public string ConnectionString => _postgres.GetConnectionString();
+    public Task StopAsync() => _postgres.StopAsync();
 }
 
 public class DatabaseTests(DatabaseFixture database) : IClassFixture<DatabaseFixture>
