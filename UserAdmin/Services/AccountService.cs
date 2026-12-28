@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using UserAdmin.Data;
+using System.Security.Cryptography;
 
 namespace UserAdmin.Services;
 
@@ -17,13 +18,15 @@ public record LoginResult(LoginStatus Status, User? User = null);
 
 public class AccountService(AppDbContext db, IPasswordHasher<User> passwordHasher)
 {
+    private const int TokenBytes = 32;
     public async Task<User?> RegisterAsync(string name, string email, string password)
     {
         var user = new User
         {
             Name = name.Trim(),
             Email = User.NormalizeEmail(email),
-            LastLoginAt = DateTime.UtcNow
+            LastLoginAt = DateTime.UtcNow,
+            ConfirmToken = Convert.ToHexString(RandomNumberGenerator.GetBytes(TokenBytes))
         };
 
         user.PasswordHash = passwordHasher.HashPassword(user, password);

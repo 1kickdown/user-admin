@@ -24,8 +24,9 @@ public class RegisterInput
     public string Password { get; set;} = "";
 }
 
-public class RegisterModel(AccountService accounts) : PageModel
+public class RegisterModel(AccountService accounts, EmailQueue emails, IConfiguration configuration) : PageModel
 {
+    private const string ConfirmSubject = "Confirm your email";
     [BindProperty]
     public RegisterInput Input { get; set;} = new();
 
@@ -42,6 +43,9 @@ public class RegisterModel(AccountService accounts) : PageModel
             TempData["Info"] = Messages.EmailTaken;
             return Page();
         }
+
+        var link = $"{configuration["App:PublicUrl"]}/ConfirmEmail?token={user.ConfirmToken}";
+        emails.Enqueue(new EmailMessage(user.Email, ConfirmSubject, $"<p><a href=\"{link}\">Confirm your email</a></p>"));
 
         await HttpContext.SignInUserAsync(user);
         TempData["Success"] = Messages.Registered;
