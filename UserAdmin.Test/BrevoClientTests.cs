@@ -1,6 +1,7 @@
 using System.Net;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
+using Microsoft.Extensions.Logging;
 using UserAdmin.Services;
 
 namespace UserAdmin.Test;
@@ -58,5 +59,25 @@ public class BrevoClientTests
         var brevo = new FakeBrevo(HttpStatusCode.Unauthorized);
 
         await Assert.ThrowsAsync<HttpRequestException>(() => Client(brevo).SendAsync(Message));
+    }
+
+    private class ListLogger : ILogger<BrevoClient>
+    {
+        public List<string> Entries { get; } = [];
+        public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+        public bool IsEnabled(LogLevel logLevel) => true;
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+            Func<TState, Exception?, string> formatter) => Entries.Add(formatter(state, exception));
+    }
+
+    [Fact]
+    public async Task Send_WithoutKey_DoesNotLogBody()
+    {
+        var log = new ListLogger();
+        var client = new BrevoClient(new HttpClient(), Options.Create(new BrevoOptions()), log);
+
+        await client.SendAsync(Message with { Html = "/ConfirmEmail?token=secret-token" });
+
+        Assert.DoesNotContain("secret-token", Assert.Single(log.Entries));
     }
 }

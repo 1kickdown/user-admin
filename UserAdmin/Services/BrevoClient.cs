@@ -21,7 +21,7 @@ public class BrevoClient(HttpClient http, IOptions<BrevoOptions> options, ILogge
         
         if (settings.ApiKey.Length == 0)
         {
-            logger.LogWarning("Brevo key is not set. Email to {To} : {Html}", message.To, message.Html);
+            logger.LogWarning("Email skipped: Brevo API key is not set.");
             return;
         }
 
