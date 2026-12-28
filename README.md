@@ -3,7 +3,7 @@
 Web application with registration, sign-in and a user management table.
 
 - **Live demo:** https://user-admin-l95x.onrender.com
-- **Video:** https://drive.google.com/file/d/1EfCi3UUT1jt--iTh6MCrvks7IundENvo/view?usp=sharing
+- **Video:** https://drive.google.com/file/d/1K3lDA14u_imBEK7TZskJH41pnH5yqBa-/view?usp=sharing
 
 ## Features
 - Registration with e-mail confirmation, sent in the background
