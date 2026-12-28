@@ -2,7 +2,7 @@
 
 Web application with registration, sign-in and a user management table.
 
-- **Live demo:** _will be added after deployment_
+- **Live demo:** https://user-admin-l95x.onrender.com
 - **Video:** _will be added after recording_
 
 ## Features
