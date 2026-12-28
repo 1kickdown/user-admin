@@ -14,6 +14,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options
     maxRetryCount: 3, maxRetryDelay: TimeSpan.FromSeconds(5), errorCodesToAdd: null))
     .UseSnakeCaseNamingConvention());
 builder.Services.AddScoped<AccountService>();
+builder.Services.AddScoped<PasswordResetService>();
 builder.Services.AddScoped<UserManagementService>();
 builder.Services.Configure<BrevoOptions>(builder.Configuration.GetSection("Brevo"));
 builder.Services.AddHttpClient<BrevoClient>();
