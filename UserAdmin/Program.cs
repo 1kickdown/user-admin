@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using UserAdmin.Data;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.DataProtection;
 using UserAdmin.Services;
 
 
@@ -13,6 +14,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options
     .UseNpgsql(builder.Configuration.GetConnectionString("Default"), npgsql => npgsql.EnableRetryOnFailure(
     maxRetryCount: 3, maxRetryDelay: TimeSpan.FromSeconds(5), errorCodesToAdd: null))
     .UseSnakeCaseNamingConvention());
+builder.Services.AddDataProtection().PersistKeysToDbContext<AppDbContext>();
 builder.Services.AddScoped<AccountService>();
 builder.Services.AddScoped<PasswordResetService>();
 builder.Services.AddScoped<UserManagementService>();
