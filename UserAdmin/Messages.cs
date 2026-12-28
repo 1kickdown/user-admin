@@ -15,4 +15,7 @@ public static class Messages
     public const string NothingChanged = "No users were changed.";
     public const string EmailConfirmed = "Your email is confirmed.";
     public const string BadConfirmLink = "This confirmation link is invalid or already used.";
+    public const string ResetRequested = "If this email is registered, we have sent a reset link to it.";
+    public const string PasswordChanged = "Your password has been changed.";
+    public const string BadResetLink = "This reset link is invalid or has expired.";
 }
