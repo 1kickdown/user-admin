@@ -13,4 +13,6 @@ public static class Messages
     public const string UsersUnblocked = "Unblocked users";
     public const string UsersDeleted = "Deleted users";
     public const string NothingChanged = "No users were changed.";
+    public const string EmailConfirmed = "Your email is confirmed.";
+    public const string BadConfirmLink = "This confirmation link is invalid or already used.";
 }

@@ -62,6 +62,20 @@ public class AccountService(AppDbContext db, IPasswordHasher<User> passwordHashe
         return new LoginResult(LoginStatus.Success, user);
     }
 
+    public async Task<bool> ConfirmAsync(string? token)
+    {
+        if (string.IsNullOrEmpty(token))
+        {
+            return false;
+        }
+
+        var confirmed = await db.Users.Where(u => u.ConfirmToken == token).ExecuteUpdateAsync(set => set
+                .SetProperty(u => u.EmailConfirmedAt, DateTime.UtcNow)
+                .SetProperty(u => u.ConfirmToken, (string?)null));
+
+        return confirmed == 1;
+    }
+
     private bool PasswordMatches(User user, string password) => passwordHasher.VerifyHashedPassword(user, user.PasswordHash, password) != PasswordVerificationResult.Failed;
 
     private static bool IsDuplicateEmail(DbUpdateException error) => error.InnerException is PostgresException
